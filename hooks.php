@@ -218,11 +218,11 @@ class hooks_ksf_FA_SupportTickets extends hooks
      * Register module menus under Support application
      */
     function install_options($app) {
-        if ($app->id == 'orders' && method_exists($this, 'add_module_app')) {
-            $this->add_module_app('support_tickets', _("Tickets"), 'modules/ksf_FA_SupportTickets/index.php?view=tickets', SA_ksf_FA_SupportTicketsVIEW);
-            $this->add_module_app('support_dashboard', _("Support Dashboard"), 'modules/ksf_FA_SupportTickets/index.php?view=dashboard', SA_ksf_FA_SupportTicketsVIEW);
-            $this->add_module_app('support_ticket_comments', _("Ticket Comments"), 'modules/ksf_FA_SupportTickets/index.php?view=ticket_comments', SA_ksf_FA_SupportTicketsVIEW);
-            $this->add_module_app('support_config', _("Support Config"), 'modules/ksf_FA_SupportTickets/index.php?view=config', SA_ksf_FA_SupportTicketsMANAGE);
+        if ($app->id == 'orders') {
+            $app->add_rapp_function(0, 'support_tickets', _("Tickets"), 'modules/ksf_FA_SupportTickets/index.php?view=tickets', SA_ksf_FA_SupportTicketsVIEW);
+            $app->add_rapp_function(0, 'support_dashboard', _("Support Dashboard"), 'modules/ksf_FA_SupportTickets/index.php?view=dashboard', SA_ksf_FA_SupportTicketsVIEW);
+            $app->add_rapp_function(0, 'support_ticket_comments', _("Ticket Comments"), 'modules/ksf_FA_SupportTickets/index.php?view=ticket_comments', SA_ksf_FA_SupportTicketsVIEW);
+            $app->add_rapp_function(0, 'support_config', _("Support Config"), 'modules/ksf_FA_SupportTickets/index.php?view=config', SA_ksf_FA_SupportTicketsMANAGE);
         }
     }
 
